@@ -22,7 +22,7 @@ public class Employee implements Serializable {
 
     private String name;
 
-    private String password;
+    private String password;//
 
     private String phone;
 
@@ -30,16 +30,16 @@ public class Employee implements Serializable {
 
     private String idNumber;
 
-    private Integer status;
+    private Integer status;//
 
     //@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime createTime;
+    private LocalDateTime createTime;//
 
     //@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime updateTime;
+    private LocalDateTime updateTime;//
 
-    private Long createUser;
+    private Long createUser;//
 
-    private Long updateUser;
+    private Long updateUser;//
 
 }

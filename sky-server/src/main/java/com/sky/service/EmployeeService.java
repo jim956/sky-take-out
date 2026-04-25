@@ -1,7 +1,9 @@
 package com.sky.service;
 
+import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.entity.Employee;
+import com.sky.result.PageResult;
 
 public interface EmployeeService {
 
@@ -12,4 +14,26 @@ public interface EmployeeService {
      */
     Employee login(EmployeeLoginDTO employeeLoginDTO);
 
+    /**
+     * 新增员工
+     * @param employeeDTO
+     * @return
+     */
+    void add(EmployeeDTO employeeDTO);
+
+    /**
+     * 分页查询
+     * @param name
+     * @param page
+     * @param pageSize
+     * @return
+     */
+    PageResult list(String name,Integer page, Integer pageSize);
+
+    /**
+     * 切换员工状态
+     * @param id
+     * @param status
+     */
+    void switchstatus(Long id, String status);
 }
