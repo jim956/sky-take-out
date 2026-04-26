@@ -37,4 +37,7 @@ public interface EmployeeMapper {
     Page<Employee> list(String name);
 
     void update(Employee employee);
+
+    @Select("select * from employee where id =#{id}")
+    Employee selectById(Long id);
 }

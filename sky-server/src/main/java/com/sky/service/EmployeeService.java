@@ -36,4 +36,13 @@ public interface EmployeeService {
      * @param status
      */
     void switchstatus(Long id, String status);
+
+    /**
+     * 根据ID查询员工
+     * @param id
+     * @return
+     */
+    Employee selectById(Long id);
+
+    void update(EmployeeDTO employeeDTO);
 }

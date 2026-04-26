@@ -96,6 +96,17 @@ public class EmployeeController {
         return   Result.success();
     }
 
+    @GetMapping("/{id}")
+    public Result<Employee> selectById(@PathVariable Long id){
+        return Result.success(employeeService.selectById(id));
+    }
+
+    @PutMapping
+    public Result update(@RequestBody EmployeeDTO employeeDTO){
+        employeeService.update(employeeDTO);
+        return Result.success();
+    }
+
     /**
      * 退出
      *

@@ -110,4 +110,18 @@ public class EmployeeServiceImpl implements EmployeeService {
         employee.setStatus(status.equals(StatusConstant.DISABLE.toString()) ? StatusConstant.DISABLE : StatusConstant.ENABLE);
         employeeMapper.update(employee);
     }
+
+    public Employee selectById(Long id) {
+        Employee employee = employeeMapper.selectById(id);
+        employee.setPassword("******");
+        return employee;
+    }
+
+    public void update(EmployeeDTO employeeDTO) {
+        Employee employee=new Employee();
+        BeanUtils.copyProperties(employeeDTO,employee);
+        employee.setUpdateTime(LocalDateTime.now());
+        employee.setUpdateUser(BaseContext.getCurrentId());
+        employeeMapper.update(employee);
+    }
 }
