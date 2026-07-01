@@ -1,0 +1,46 @@
+package com.sky.controller.admin;
+
+import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
+import com.sky.entity.DishFlavor;
+import com.sky.result.PageResult;
+import com.sky.result.Result;
+import com.sky.service.DishService;
+import com.sky.service.FlavorService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/admin/dish")
+
+public class DishController {
+
+    @Autowired
+    DishService dishService;
+
+    @Autowired
+    FlavorService flavorService;
+    @Transactional
+    @PostMapping
+    public Result addDish(@RequestBody DishDTO dishDTO) {
+
+
+        Long id = dishService.addDish(dishDTO);
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        flavorService.addFlavorwithDish(flavors,id);
+        return Result.success();
+    }
+
+    @GetMapping("/page")
+    public Result<PageResult> dishPageList(DishPageQueryDTO dishPageQueryDTO) {
+
+        PageResult pageResult=dishService.dishPageList(dishPageQueryDTO);
+        return  Result.success(pageResult);
+    }
+
+}

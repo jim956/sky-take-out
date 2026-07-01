@@ -77,11 +77,6 @@ public class EmployeeServiceImpl implements EmployeeService {
         BeanUtils.copyProperties(employeeDTO,employee);
         employee.setPassword(DigestUtils.md5DigestAsHex(PasswordConstant.DEFAULT_PASSWORD.getBytes()));
         employee.setStatus(StatusConstant.ENABLE);
-        employee.setCreateUser(BaseContext.getCurrentId());
-        employee.setUpdateUser(BaseContext.getCurrentId());
-        LocalDateTime nowLocalDateTime=LocalDateTime.now();
-        employee.setCreateTime(nowLocalDateTime);
-        employee.setUpdateTime(nowLocalDateTime);
         employeeMapper.add(employee);
     }
 
@@ -105,8 +100,6 @@ public class EmployeeServiceImpl implements EmployeeService {
     public void switchstatus(Long id, String status) {
         Employee employee=new Employee();
         employee.setId(id);
-        employee.setUpdateTime(LocalDateTime.now());
-        employee.setUpdateUser(BaseContext.getCurrentId());
         employee.setStatus(status.equals(StatusConstant.DISABLE.toString()) ? StatusConstant.DISABLE : StatusConstant.ENABLE);
         employeeMapper.update(employee);
     }
@@ -120,8 +113,6 @@ public class EmployeeServiceImpl implements EmployeeService {
     public void update(EmployeeDTO employeeDTO) {
         Employee employee=new Employee();
         BeanUtils.copyProperties(employeeDTO,employee);
-        employee.setUpdateTime(LocalDateTime.now());
-        employee.setUpdateUser(BaseContext.getCurrentId());
         employeeMapper.update(employee);
     }
 }

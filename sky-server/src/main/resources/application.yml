@@ -1,6 +1,6 @@
 server:
   port: 8080
-
+  address: 0.0.0.0
 spring:
   profiles:
     active: dev
@@ -34,6 +34,11 @@ sky:
     # 设置jwt签名加密时使用的秘钥
     admin-secret-key: itcast
     # 设置jwt过期时间
-    admin-ttl: 7200000
+    admin-ttl: 720000000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
+  s3:
+    endpoint: ${sky.s3.endpoint}
+    access-key: ${sky.s3.access-key}
+    secret-key: ${sky.s3.secret-key}
+    bucket-name: ${sky.s3.bucket-name}
