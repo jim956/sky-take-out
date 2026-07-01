@@ -27,4 +27,9 @@ public interface DishMapper {
 
     Page<DishVO> page(DishPageQueryDTO dishPageQueryDTO);
 
+    @Select("select * from dish as d where d.id=#{id}")
+    Dish selectById(Long id);
+
+    void deleteByIds(List<Long> ids);
+
 }

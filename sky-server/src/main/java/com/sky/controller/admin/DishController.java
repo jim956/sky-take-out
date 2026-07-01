@@ -43,4 +43,10 @@ public class DishController {
         return  Result.success(pageResult);
     }
 
+    @DeleteMapping
+    public Result delete(@RequestParam List<Long> ids){
+        dishService.deleteByIds(ids);
+        return Result.success();
+    }
+
 }
