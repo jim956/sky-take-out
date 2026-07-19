@@ -8,6 +8,7 @@ import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
 import com.sky.service.FlavorService;
+import com.sky.vo.DishVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,6 +47,20 @@ public class DishController {
     @DeleteMapping
     public Result delete(@RequestParam List<Long> ids){
         dishService.deleteByIds(ids);
+        return Result.success();
+    }
+
+    @GetMapping("/{id}")
+    public Result selectById(@PathVariable Long id){
+        DishVO dishVO= dishService.selectByIdWithFlavors(id);
+        return Result.success(dishVO);
+    }
+
+    @PutMapping
+    public Result updateDish(@RequestBody DishDTO dishDTO){
+        dishService.update(dishDTO);
+        if(dishDTO.getFlavors().size()>0)
+        flavorService.update(dishDTO.getId(),dishDTO.getFlavors());
         return Result.success();
     }
 

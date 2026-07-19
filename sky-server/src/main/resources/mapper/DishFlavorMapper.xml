@@ -2,6 +2,12 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.sky.mapper.DishFlavorMapper">
+    <insert id="insertFlavors">
+        insert into dish_flavor ( dish_id, name, value) values <foreach
+            collection="flavors" item="dish" separator="," >
+        ( #{dish.dishId},#{dish.name},#{dish.value})
+    </foreach>
+    </insert>
     <delete id="deleteByDishIds"  >
         delete from dish_flavor  where dish_flavor.dish_id in <foreach collection="dishIds" item="di" separator="," open="(" close=")">
         #{di}
