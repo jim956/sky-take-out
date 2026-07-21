@@ -2,6 +2,7 @@ package com.sky.service;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.vo.DishVO;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -16,4 +17,5 @@ public interface DishService {
     void deleteByIds( List<Long> ids);
     DishVO selectByIdWithFlavors(Long id);
     void update(DishDTO dishDTO);
+    List<DishVO> listWithFlavor(Dish dish);
 }
