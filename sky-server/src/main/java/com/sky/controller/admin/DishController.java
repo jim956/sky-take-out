@@ -64,4 +64,13 @@ public class DishController {
         return Result.success();
     }
 
+    @PostMapping("/status/{status}")
+    public Result startOrStop(@PathVariable Integer status,Long id){
+        DishDTO dishDTO=new DishDTO();
+        dishDTO.setId(id);
+        dishDTO.setStatus(status);
+        dishService.update(dishDTO);
+        return Result.success();
+    }
+
 }
