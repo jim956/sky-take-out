@@ -18,4 +18,5 @@ public interface DishService {
     DishVO selectByIdWithFlavors(Long id);
     void update(DishDTO dishDTO);
     List<DishVO> listWithFlavor(Dish dish);
+    List<DishVO> selectByCategoryId(Integer categoryId);
 }

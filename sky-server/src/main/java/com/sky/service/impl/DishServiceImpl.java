@@ -106,4 +106,17 @@ public class DishServiceImpl implements DishService {
 
         return dishVOList;
     }
+
+    public List<DishVO> selectByCategoryId(Integer categoryId) {
+        List<Dish> dishes = dishMapper.selectByCategoryId(categoryId);
+        List<DishVO> dishVOS=new ArrayList<>();
+        for(Dish dish:dishes){
+            DishVO dishVO=new DishVO();
+            BeanUtils.copyProperties(dish,dishVO);
+            dishVOS.add(dishVO);
+        }
+        return dishVOS;
+    }
+
+
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.SetmealDishMapper">
+    <insert id="insert">
+        insert into setmeal_dish (copies,dish_id,name,price,setmeal_id) values <foreach collection="setmealDishes" separator="," item="i">
+        (#{i.copies},#{i.dishId},#{i.name},#{i.price},#{i.setmealId})
+    </foreach>
+    </insert>
+
+    <delete id="delete">
+        delete from setmeal_dish where setmeal_id in
+        <foreach collection="setmealDishes" separator="," item="i" open="(" close=")">
+            #{i.setmealId}
+        </foreach>
+    </delete>
+</mapper>

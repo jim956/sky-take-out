@@ -81,4 +81,9 @@ public class DishController {
         return Result.success();
     }
 
+    @GetMapping("/list")
+    public Result selectByCategoryId(@RequestParam Integer categoryId){
+        return Result.success(dishService.selectByCategoryId(categoryId));
+    }
+
 }

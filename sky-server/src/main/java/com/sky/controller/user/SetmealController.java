@@ -8,10 +8,8 @@ import com.sky.vo.DishItemVO;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController("userSetmealController")
@@ -28,12 +26,11 @@ public class SetmealController {
      * @return
      */
     @GetMapping("/list")
-    @Cacheable(cacheNames = "setmeal",key="categoryId")
+    //@Cacheable(cacheNames = "setmeal",key="categoryId")
     public Result<List<Setmeal>> list(Long categoryId) {
         Setmeal setmeal = new Setmeal();
         setmeal.setCategoryId(categoryId);
         setmeal.setStatus(StatusConstant.ENABLE);
-
         List<Setmeal> list = setmealService.list(setmeal);
         return Result.success(list);
     }
@@ -45,9 +42,11 @@ public class SetmealController {
      * @return
      */
     @GetMapping("/dish/{id}")
-    @Cacheable(cacheNames = "dishwithsetmeal",key = "#id")
+    //@Cacheable(cacheNames = "dishwithsetmeal",key = "#id")
     public Result<List<DishItemVO>> dishList(@PathVariable("id") Long id) {
         List<DishItemVO> list = setmealService.getDishItemById(id);
         return Result.success(list);
     }
+
+
 }

@@ -24,4 +24,16 @@ public interface SetmealService {
      */
     List<DishItemVO> getDishItemById(Long id);
 
+    void update(SetmealDTO setmealDTO);
+
+    PageResult page(SetmealPageQueryDTO setmealPageQueryDTO);
+
+    void startOrStop(Integer id,Integer status);
+
+    void delete(List<Integer> ids);
+
+    void insert(SetmealDTO setmealDTO);
+
+    SetmealVO getById(Integer id);
+
 }
