@@ -8,6 +8,8 @@ import com.sky.result.Result;
 import com.sky.service.CategoryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -28,6 +30,7 @@ public class CategoryController {
      * @return
      */
     @PostMapping
+    @CacheEvict(cacheNames = "category")
     public Result<String> save(@RequestBody CategoryDTO categoryDTO){
         log.info("新增分类：{}", categoryDTO);
         categoryService.save(categoryDTO);
@@ -52,6 +55,10 @@ public class CategoryController {
      * @return
      */
     @DeleteMapping
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "category"),
+            @CacheEvict(cacheNames = "dishs",key ="#id" )
+    })
     public Result<String> deleteById(Long id){
         log.info("删除分类：{}", id);
         categoryService.deleteById(id);
@@ -63,6 +70,10 @@ public class CategoryController {
      * @param categoryDTO
      * @return
      */
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "category"),
+            @CacheEvict(cacheNames = "dishs",allEntries = true )
+    })
     @PutMapping
     public Result<String> update(@RequestBody CategoryDTO categoryDTO){
         categoryService.update(categoryDTO);
@@ -75,6 +86,10 @@ public class CategoryController {
      * @param id
      * @return
      */
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "category"),
+            @CacheEvict(cacheNames = "dishs",key ="#id" )
+    })
     @PostMapping("/status/{status}")
     public Result<String> startOrStop(@PathVariable("status") Integer status, Long id){
         categoryService.startOrStop(status,id);
