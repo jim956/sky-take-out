@@ -44,4 +44,9 @@ public class UserController {
                 .build();
         return Result.success(userLoginVO);
     };
+
+    @PostMapping("/logout")
+    public Result logout() {
+        return Result.success();
+    }
 }
