@@ -1,1 +1,8 @@
-KiovdGFyZ2V0LwouaWRlYQoqLmltbAoqLmNsYXNzCipUZXN0LmphdmEKKiovdGVzdC8KYXBwbGljYXRpb24tKi55bWwKYXBwbGljYXRpb24tKi55YW1sCg==
+**/target/
+.idea
+*.iml
+*.class
+*Test.java
+**/test/
+application-*.yml
+application-*.yaml

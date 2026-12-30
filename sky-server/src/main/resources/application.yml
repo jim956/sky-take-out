@@ -1,1 +1,55 @@
-c2VydmVyOg0KICBwb3J0OiA4MDgwDQogIGFkZHJlc3M6IDAuMC4wLjANCnNwcmluZzoNCiAgcHJvZmlsZXM6DQogICAgYWN0aXZlOiBkZXYNCiAgbWFpbjoNCiAgICBhbGxvdy1jaXJjdWxhci1yZWZlcmVuY2VzOiB0cnVlDQogIGRhdGFzb3VyY2U6DQogICAgZHJ1aWQ6DQogICAgICBkcml2ZXItY2xhc3MtbmFtZTogJHtza3kuZGF0YXNvdXJjZS5kcml2ZXItY2xhc3MtbmFtZX0NCiAgICAgIHVybDogamRiYzpteXNxbDovLyR7c2t5LmRhdGFzb3VyY2UuaG9zdH06JHtza3kuZGF0YXNvdXJjZS5wb3J0fS8ke3NreS5kYXRhc291cmNlLmRhdGFiYXNlfT9zZXJ2ZXJUaW1lem9uZT1Bc2lhL1NoYW5naGFpJnVzZVVuaWNvZGU9dHJ1ZSZjaGFyYWN0ZXJFbmNvZGluZz11dGYtOCZ6ZXJvRGF0ZVRpbWVCZWhhdmlvcj1jb252ZXJ0VG9OdWxsJnVzZVNTTD1mYWxzZSZhbGxvd1B1YmxpY0tleVJldHJpZXZhbD10cnVlDQogICAgICB1c2VybmFtZTogJHtza3kuZGF0YXNvdXJjZS51c2VybmFtZX0NCiAgICAgIHBhc3N3b3JkOiAke3NreS5kYXRhc291cmNlLnBhc3N3b3JkfQ0KICByZWRpczoNCiAgICBob3N0OiAke3NreS5yZWRpcy5ob3N0fQ0KICAgIHBvcnQ6ICR7c2t5LnJlZGlzLnBvcnR9DQogICAgcGFzc3dvcmQ6ICR7c2t5LnJlZGlzLnBhc3N3b3JkfQ0KICAgIGRhdGFiYXNlOiAke3NreS5yZWRpcy5kYXRhYmFzZX0NCg0KbXliYXRpczoNCiAgI21hcHBlcumFjee9ruaWh+S7tg0KICBtYXBwZXItbG9jYXRpb25zOiBjbGFzc3BhdGg6bWFwcGVyLyoueG1sDQogIHR5cGUtYWxpYXNlcy1wYWNrYWdlOiBjb20uc2t5LmVudGl0eQ0KICBjb25maWd1cmF0aW9uOg0KICAgICPlvIDlkK/pqbzls7Dlkb3lkI0NCiAgICBtYXAtdW5kZXJzY29yZS10by1jYW1lbC1jYXNlOiB0cnVlDQoNCmxvZ2dpbmc6DQogIGxldmVsOg0KICAgIGNvbToNCiAgICAgIHNreToNCiAgICAgICAgbWFwcGVyOiBkZWJ1Zw0KICAgICAgICBzZXJ2aWNlOiBpbmZvDQogICAgICAgIGNvbnRyb2xsZXI6IGluZm8NCg0Kc2t5Og0KICBqd3Q6DQogICAgIyDorr7nva5qd3Tnrb7lkI3liqDlr4bml7bkvb/nlKjnmoTnp5jpkqUNCiAgICBhZG1pbi1zZWNyZXQta2V5OiAke3NreS5qd3QuYWRtaW4tc2VjcmV0LWtleX0KICAgICMg6K6+572uand06L+H5pyf5pe26Ze0DQogICAgYWRtaW4tdHRsOiA3MjAwMDAwMDAwDQogICAgIyDorr7nva7liY3nq6/kvKDpgJLov4fmnaXnmoTku6TniYzlkI3np7ANCiAgICBhZG1pbi10b2tlbi1uYW1lOiB0b2tlbg0KICAgIHVzZXItc2VjcmV0LWtleTogJHtza3kuand0LnVzZXItc2VjcmV0LWtleX0KICAgIHVzZXItdHRsOiA3MjAwMDAwMDAwDQogICAgdXNlci10b2tlbi1uYW1lOiBhdXRoZW50aWNhdGlvbg0KICBzMzoNCiAgICBlbmRwb2ludDogJHtza3kuczMuZW5kcG9pbnR9DQogICAgYWNjZXNzLWtleTogJHtza3kuczMuYWNjZXNzLWtleX0NCiAgICBzZWNyZXQta2V5OiAke3NreS5zMy5zZWNyZXQta2V5fQ0KICAgIGJ1Y2tldC1uYW1lOiAke3NreS5zMy5idWNrZXQtbmFtZX0NCiAgd2VjaGF0Og0KICAgIGFwcGlkOiAke3NreS53ZWNoYXQuYXBwaWR9DQogICAgc2VjcmV0OiAke3NreS53ZWNoYXQuc2VjcmV0fQ0K
+server:
+  port: 8080
+  address: 0.0.0.0
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${sky.datasource.driver-class-name}
+      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${sky.datasource.username}
+      password: ${sky.datasource.password}
+  redis:
+    host: ${sky.redis.host}
+    port: ${sky.redis.port}
+    password: ${sky.redis.password}
+    database: ${sky.redis.database}
+
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.sky.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+sky:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: ${sky.jwt.admin-secret-key}
+    # 设置jwt过期时间
+    admin-ttl: 7200000000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: ${sky.jwt.user-secret-key}
+    user-ttl: 7200000000
+    user-token-name: authentication
+  s3:
+    endpoint: ${sky.s3.endpoint}
+    access-key: ${sky.s3.access-key}
+    secret-key: ${sky.s3.secret-key}
+    bucket-name: ${sky.s3.bucket-name}
+  wechat:
+    appid: ${sky.wechat.appid}
+    secret: ${sky.wechat.secret}
